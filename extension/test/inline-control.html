@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SafeSend Inline Control Test</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        background: #f4f6f4;
+        color: #17201c;
+        font: 15px/1.45 system-ui, sans-serif;
+        margin: 0;
+        padding: 40px;
+      }
+      main { display: grid; gap: 22px; margin: 0 auto; max-width: 720px; }
+      h1 { font-size: 28px; margin: 0; }
+      label { display: grid; gap: 7px; font-weight: 700; }
+      input, textarea, [contenteditable] {
+        background: #fff;
+        border: 1px solid #bdc8c1;
+        border-radius: 6px;
+        font: inherit;
+        min-height: 48px;
+        padding: 12px 44px 12px 12px;
+      }
+      textarea, [contenteditable] { min-height: 110px; }
+      textarea[role="searchbox"] { min-height: 48px; resize: none; }
+      #disable-inline {
+        background: #17201c;
+        border: 0;
+        border-radius: 6px;
+        color: #fff;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        justify-self: start;
+        padding: 10px 14px;
+      }
+    </style>
+    <script>
+      globalThis.__SAFESEND_TEST__ = true;
+      globalThis.chrome = {
+        runtime: {
+          sendMessage: async ({ type, text }) => {
+            if (type === "scan") {
+              return { ok: true, hasFindings: /Alex Rivera|alex@example\.com|472-81-0094/.test(text) };
+            }
+            return {
+              ok: true,
+              result: {
+                text: text
+                  .replace(/Alex Rivera/g, "[GIVEN_NAME_1] [SURNAME_1]")
+                  .replace(/alex@example\.com/g, "[EMAIL_1]")
+                  .replace(/472-81-0094/g, "[SSN_1]"),
+              },
+            };
+          },
+        },
+        storage: {
+          sync: { get: async (defaults) => defaults },
+          onChanged: {
+            addListener: (listener) => {
+              globalThis.__safesendStorageListener = listener;
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>SafeSend editor checks</h1>
+      <label>
+        Normal message
+        <textarea id="message">My name is Alex Rivera. My SSN is 472-81-0094. Email alex@example.com.</textarea>
+      </label>
+      <label>
+        Rich chat editor
+        <div id="chat" contenteditable="true" role="textbox">Send this to Alex Rivera at alex@example.com.</div>
+      </label>
+      <label>
+        Normal single-line field
+        <input id="subject" type="text" value="Message for Alex Rivera">
+      </label>
+      <label>
+        Google-style search field
+        <textarea id="google-search" name="q" role="searchbox" rows="1">Find Alex Rivera</textarea>
+      </label>
+      <label>
+        Email field (must be excluded)
+        <input id="email" type="email" value="alex@example.com">
+      </label>
+      <label>
+        Password field (must be excluded)
+        <input id="password" type="password" value="not-a-real-password">
+      </label>
+      <button id="disable-inline" type="button">Disable inline controls</button>
+    </main>
+    <script>
+      document.querySelector("#disable-inline").addEventListener("click", () => {
+        globalThis.__safesendStorageListener?.(
+          { inlineControlsEnabled: { oldValue: true, newValue: false } },
+          "sync",
+        );
+      });
+    </script>
+    <script src="../dist/content.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "model": "nationaldesignstudio/rampart",
+  "revision": "b1993e4e68b082835b80ffc65acc03325ea2e501",
+  "files": [
+    "config.json",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.txt",
+    "onnx/model_q4.onnx"
+  ],
+  "source": "https://huggingface.co/nationaldesignstudio/rampart"
+}

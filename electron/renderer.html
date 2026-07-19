@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rampart Desktop</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Rampart Desktop</p>
+          <h1>Privacy guard</h1>
+        </div>
+        <span id="statusPill" class="status-pill">Starting</span>
+      </header>
+
+      <section class="panel">
+        <div class="setting-row">
+          <div>
+            <label for="enabled">Enabled</label>
+            <p>Tray and shortcut redaction are active.</p>
+          </div>
+          <input id="enabled" type="checkbox" />
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <label for="heuristicsOnly">Heuristics only</label>
+            <p>Fast structured PII redaction while testing.</p>
+          </div>
+          <input id="heuristicsOnly" type="checkbox" />
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <label for="launchAtLogin">Launch at login</label>
+            <p>Start quietly with the tray icon.</p>
+          </div>
+          <input id="launchAtLogin" type="checkbox" />
+        </div>
+      </section>
+
+      <section class="panel shortcut-panel">
+        <label for="redactShortcut">Redact shortcut</label>
+        <input id="redactShortcut" class="text-input" spellcheck="false" />
+
+        <label for="redactPasteShortcut">Redact and paste shortcut</label>
+        <input id="redactPasteShortcut" class="text-input" spellcheck="false" />
+
+        <label for="toggleShortcut">Enable/disable shortcut</label>
+        <input id="toggleShortcut" class="text-input" spellcheck="false" />
+      </section>
+
+      <section class="actions">
+        <button id="redactNow" class="primary">Redact clipboard</button>
+        <button id="redactPasteNow" class="primary">Redact and paste</button>
+        <button id="restartEngine" class="secondary">Restart engine</button>
+        <button id="openData" class="secondary">Open data folder</button>
+      </section>
+
+      <footer>
+        <span id="platformLabel"></span>
+        <span id="saveState">Saved</span>
+      </footer>
+    </main>
+
+    <script type="module" src="./renderer.mjs"></script>
+  </body>
+</html>

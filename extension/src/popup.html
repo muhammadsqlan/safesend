@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SafeSend</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Local protection</p>
+          <h1>SafeSend</h1>
+        </div>
+        <span id="status" class="status" aria-live="polite">Ready</span>
+      </header>
+
+      <form id="redaction-form" class="workspace">
+        <label class="field">
+          <span>Input</span>
+          <textarea id="input" rows="7" autocomplete="off" spellcheck="true" placeholder="Paste text"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Output</span>
+          <textarea id="output" rows="7" autocomplete="off" spellcheck="false" placeholder="Protected text" readonly></textarea>
+        </label>
+
+        <div id="tokens" class="tokens" hidden></div>
+
+        <section class="settings" aria-label="Redaction settings">
+          <label class="select-field">
+            <span>Replacement</span>
+            <select id="replacement-style">
+              <option value="typed">Specific labels</option>
+              <option value="category">Category labels</option>
+              <option value="dummy">Dummy labels</option>
+            </select>
+          </label>
+
+          <div class="settings-block">
+            <span class="settings-label">Redact</span>
+            <div id="redaction-groups" class="group-grid"></div>
+          </div>
+        </section>
+
+        <div class="preference-list" aria-label="Browser settings">
+          <label class="toggle">
+            <input id="inline-controls-enabled" type="checkbox" checked>
+            <span>Show SafeSend in text boxes</span>
+          </label>
+
+          <label class="toggle">
+            <input id="heuristics-only" type="checkbox">
+            <span>Heuristics only</span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="primary" type="submit">Protect</button>
+          <button id="reveal" type="button">Reveal</button>
+          <button id="copy" type="button">Copy</button>
+          <button id="reset" class="quiet" type="button">Reset</button>
+        </div>
+      </form>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

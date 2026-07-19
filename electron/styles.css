@@ -1,0 +1,228 @@
+/* Hallmark · app shell: utility settings · tone: quiet native · anchor hue: green */
+:root {
+  --color-paper: oklch(96% 0.015 84);
+  --color-panel: oklch(99% 0.006 84);
+  --color-ink: oklch(20% 0.018 258);
+  --color-muted: oklch(49% 0.02 258);
+  --color-rule: oklch(86% 0.012 84);
+  --color-accent: oklch(48% 0.12 155);
+  --color-accent-strong: oklch(39% 0.12 155);
+  --color-focus: oklch(58% 0.15 155);
+  --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-panel: 8px;
+  --radius-control: 6px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: clip;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+
+body {
+  padding: var(--space-6);
+}
+
+.app-shell {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.masthead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-1);
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 36px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  max-width: 190px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  overflow: hidden;
+  color: var(--color-muted);
+  background: var(--color-panel);
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-pill[data-ready="true"] {
+  border-color: oklch(79% 0.08 155);
+  color: var(--color-accent-strong);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-panel);
+  background: var(--color-panel);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 62px;
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+}
+
+.setting-row + .setting-row {
+  border-top: 1px solid var(--color-rule);
+  border-radius: 0;
+}
+
+label {
+  display: block;
+  margin: 0 0 var(--space-2);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.setting-row label {
+  margin: 0 0 var(--space-1);
+}
+
+p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-accent);
+}
+
+.shortcut-panel {
+  gap: var(--space-3);
+}
+
+.text-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font: 600 14px/1 var(--font-body);
+}
+
+.text-input:focus-visible,
+button:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+button {
+  min-height: 42px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  font: 750 14px/1 var(--font-body);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+  transform: none;
+}
+
+.primary {
+  border-color: var(--color-accent);
+  color: white;
+  background: var(--color-accent);
+}
+
+.primary:hover {
+  background: var(--color-accent-strong);
+}
+
+.secondary {
+  color: var(--color-ink);
+  background: var(--color-panel);
+}
+
+.secondary:hover {
+  background: var(--color-paper);
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}

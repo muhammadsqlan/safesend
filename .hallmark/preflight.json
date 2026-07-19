@@ -1,0 +1,17 @@
+{
+  "date": "2026-07-01",
+  "framework": "vanilla HTML",
+  "font_stack": "none detected before Hallmark",
+  "palette": "none detected before Hallmark",
+  "motion": "motion-cut before Hallmark",
+  "spacing": "none detected before Hallmark",
+  "preserve": [
+    "existing Electron and Chrome extension tooling"
+  ],
+  "introduce": [
+    "Hallmark token system",
+    "Workbench macrostructure",
+    "Cobalt theme",
+    "responsive static website"
+  ]
+}

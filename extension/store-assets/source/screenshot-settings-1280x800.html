@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1280, initial-scale=1">
+    <title>SafeSend Settings Screenshot</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 1280px; height: 800px; margin: 0; overflow: hidden; }
+      body {
+        background: #f5f8f5;
+        color: #111827;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: 0;
+      }
+
+  .frame {
+    width: 1280px;
+    height: 800px;
+    padding: 54px 64px;
+    display: grid;
+    grid-template-columns: 1fr 438px;
+    gap: 48px;
+    background:
+      radial-gradient(circle at 88% 10%, rgba(47,111,237,.11), transparent 30%),
+      linear-gradient(180deg, #fbfdfb, #f5f8f5);
+  }
+  .copy { padding-top: 42px; }
+  .brand { color: #16745d; font-weight: 800; font-size: 20px; margin-bottom: 18px; }
+  h1 { font-size: 60px; line-height: 1.02; margin: 0 0 22px; letter-spacing: 0; max-width: 690px; }
+  .lead { color: #5f6b67; font-size: 24px; line-height: 1.36; max-width: 640px; margin: 0 0 34px; }
+  .proof { display: flex; gap: 12px; flex-wrap: wrap; }
+  .proof span { background: #fff; border: 1px solid #d9e2dc; border-radius: 999px; padding: 10px 14px; color: #36524a; font-size: 17px; font-weight: 700; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 46px; max-width: 720px; }
+  .mini { background: #fff; border: 1px solid #d9e2dc; border-radius: 8px; padding: 18px; min-height: 150px; box-shadow: 0 12px 30px rgba(20,45,35,.08); }
+  .mini h2 { font-size: 17px; margin: 0 0 12px; color: #16745d; }
+  .mini p { font-size: 18px; line-height: 1.42; margin: 0; color: #5f6b67; }
+  .popup { background: #fff; border: 1px solid #d9e2dc; border-radius: 8px; box-shadow: 0 24px 70px rgba(16,38,31,.22); padding: 16px; width: 438px; }
+  .popup-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 14px; }
+  .eyebrow { color: #16745d; font-size: 14px; font-weight: 800; }
+  .popup-title { font-size: 24px; font-weight: 800; }
+  .pill { color: #16745d; border: 1px solid #d9e2dc; border-radius: 999px; padding: 5px 10px; font-size: 13px; font-weight: 800; }
+  .label { color: #5f6b67; font-size: 13px; font-weight: 800; margin: 10px 0 6px; }
+  .box { background: #fbfcfa; border: 1px solid #d9e2dc; border-radius: 6px; padding: 12px; font-size: 15px; line-height: 1.4; min-height: 84px; }
+  .safe { color: #0f5d49; background: #f6fbf8; }
+  .tokens { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tokens span { background: #e7f4ee; border: 1px solid #c4ded2; border-radius: 999px; color: #205c49; font-size: 12px; font-weight: 800; padding: 4px 8px; }
+  .settings { margin-top: 14px; border-top: 1px solid #d9e2dc; padding-top: 12px; }
+  .select { border: 1px solid #d9e2dc; border-radius: 6px; padding: 9px 10px; color: #111827; font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+  .check { color: #5f6b67; font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  .check b { color: #16745d; display: inline-block; width: 13px; }
+  .inline-setting { align-items: center; border-top: 1px solid #d9e2dc; display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; font-size: 13px; font-weight: 700; }
+  .inline-setting b { align-items: center; background: #16745d; border-radius: 50%; color: #fff; display: inline-flex; font-size: 10px; height: 22px; justify-content: center; width: 22px; }
+  .inline-setting i { background: #16745d; border-radius: 999px; height: 20px; margin-left: auto; position: relative; width: 34px; }
+  .inline-setting i::after { background: #fff; border-radius: 50%; content: ""; height: 14px; position: absolute; right: 3px; top: 3px; width: 14px; }
+  .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .buttons span { text-align: center; border-radius: 6px; border: 1px solid #d9e2dc; padding: 8px; font-weight: 800; }
+  .buttons span:first-child { background: #16745d; color: #fff; border-color: #0f5d49; }
+
+    </style>
+  </head>
+  <body><main class="frame">
+      <section class="copy">
+        <div class="brand">SafeSend</div>
+        <h1>Choose what gets replaced.</h1>
+        <p class="lead">Use specific placeholders, category labels, or simple dummy tokens. Toggle each data type to match the way you work.</p>
+        <div class="proof"><span>Names</span><span>Cards</span><span>SSNs</span><span>Phones</span><span>Bank details</span></div>
+        <div class="compare">
+          <div class="mini"><h2>Category labels</h2><p>[NAME_1], [CARD_1], [SSN_1]</p></div>
+          <div class="mini"><h2>Dummy labels</h2><p>[DUMMY_1], [DUMMY_2], [DUMMY_3]</p></div>
+        </div>
+      </section>
+      <div class="popup">
+    <div class="popup-head">
+      <div>
+        <div class="eyebrow">Local protection</div>
+        <div class="popup-title">SafeSend</div>
+      </div>
+      <div class="pill">Protected</div>
+    </div>
+    <div class="label">Input</div>
+    <div class="box raw">My name is Alex Rivera. My SSN is 472-81-0094. Email me at alex@example.com.</div>
+    <div class="label">Output</div>
+    <div class="box safe">My name is [NAME_1] [NAME_2]. My SSN is [SSN_1]. Email me at [EMAIL_1].</div>
+    <div class="tokens"><span>[NAME_1]</span><span>[CARD_1]</span><span>[SSN_1]</span></div>
+    <div class="settings">
+      <div class="select">Category labels</div>
+      <div class="grid"><div class="check"><b>&#10003;</b>Names</div><div class="check"><b>&#10003;</b>Email</div><div class="check"><b>&#10003;</b>Phone</div><div class="check"><b>&#10003;</b>SSN</div><div class="check"><b>&#10003;</b>Cards</div><div class="check"><b>&#10003;</b>Tax and bank</div><div class="check"><b>&#10003;</b>IDs</div><div class="check"><b>&#10003;</b>Street address</div><div class="check"><b>&#10003;</b>URLs and IPs</div><div class="check"><b>&#10003;</b>City/state/ZIP</div></div>
+      <div class="inline-setting"><b>S</b><span>Show SafeSend in text boxes</span><i></i></div>
+    </div>
+    <div class="buttons"><span>Protect</span><span>Reveal</span><span>Copy</span><span>Reset</span></div>
+  </div>
+    </main></body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>SafeSend - local-first browser text redaction</title>
+    <meta name="description" content="SafeSend redacts sensitive details from text locally in the browser before users share or copy it online.">
+    <meta property="og:title" content="SafeSend">
+    <meta property="og:description" content="Private text stays local before you send it.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="/assets/store-icon-128.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="site-shell" id="page">
+      <header class="nav">
+        <div class="nav__inner">
+          <a class="brand" href="/" aria-label="SafeSend home">
+            <img class="brand__mark" src="/assets/store-icon-128.png" width="128" height="128" alt="">
+            <span>SafeSend</span>
+          </a>
+          <nav class="nav__links" aria-label="Primary">
+            <a class="nav__link" href="#workflow">Workflow</a>
+            <a class="nav__link" href="#privacy">Privacy</a>
+            <a class="nav__link" href="/support.html">Support</a>
+            <a class="nav__link" href="/privacy.html">Policy</a>
+          </nav>
+          <div class="nav__actions">
+            <button class="search-pill" type="button" data-open-command aria-label="Search SafeSend pages">
+              <span class="search-pill__icon" aria-hidden="true"></span>
+              <span class="search-pill__text">Search</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero container">
+          <div class="hero__content reveal">
+            <span class="label">Chrome extension</span>
+            <h1>Private text stays local.</h1>
+            <p class="hero__lede">SafeSend helps users replace names, emails, phone numbers, SSNs, card numbers, IDs, addresses, URLs, and similar sensitive details with dummy labels before text leaves the browser.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="/privacy.html">Read privacy policy</a>
+              <a class="chip-link" href="#workflow">View workflow</a>
+            </div>
+          </div>
+          <figure class="mockup reveal">
+            <img src="/assets/screenshot-main-1280x800.png" width="1280" height="800" alt="SafeSend popup showing sensitive text replaced with private labels">
+            <figcaption>SafeSend works in eligible text boxes and in the extension popup.</figcaption>
+          </figure>
+        </section>
+
+        <section class="workbench container" id="workflow">
+          <div class="section-head reveal">
+            <h2>A small control before sharing.</h2>
+            <p>Click SafeSend inside the text box where you are writing, or use the popup to review text before copying it.</p>
+          </div>
+
+          <div class="capture-grid">
+            <article class="capture reveal">
+              <figure class="mockup">
+                <img src="/assets/screenshot-main-1280x800.png" width="1280" height="800" alt="SafeSend protect and reveal controls">
+                <figcaption>Inline checks are on by default and can be switched off in the popup.</figcaption>
+              </figure>
+              <div class="capture__text">
+                <h3>Protect text on demand.</h3>
+                <p>SafeSend checks eligible editor text locally as the user types or pastes, then shows the inline control only when sensitive details are found. It does not record visited pages, browsing history, or editor contents, and it changes text only after a click.</p>
+                <ul class="callout-list">
+                  <li>Runs in eligible text boxes, search fields, and the popup.</li>
+                  <li>Uses page access only to run local checks and place the control when needed.</li>
+                  <li>Skips email, password, payment, login, and similar sensitive form fields.</li>
+                  <li>Stores only user preferences.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="capture reveal">
+              <figure class="mockup">
+                <img src="/assets/screenshot-settings-1280x800.png" width="1280" height="800" loading="lazy" alt="SafeSend settings for replacement labels and redaction categories">
+                <figcaption>Users can choose replacement style and redaction categories.</figcaption>
+              </figure>
+              <div class="capture__text">
+                <h3>Replace only what the user chooses.</h3>
+                <p>SafeSend can target names, emails, phone numbers, SSNs, payment cards, tax and bank details, IDs, street addresses, URLs, IPs, and city, state, or ZIP data.</p>
+                <ul class="callout-list">
+                  <li>Specific labels, category labels, or dummy labels.</li>
+                  <li>Heuristics-only mode is off by default.</li>
+                  <li>Settings are saved with Chrome storage.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="dark-band" id="local">
+          <div class="dark-band__inner">
+            <div class="section-head reveal">
+              <h2>No remote processing pipeline.</h2>
+              <p>The extension package includes the browser runtime files and local model assets. The runtime is configured for local models and remote model loading is disabled.</p>
+            </div>
+            <div class="code-panel reveal" aria-label="SafeSend local runtime configuration sample">
+              <pre><span class="accent">env.allowLocalModels</span> = true
+<span class="accent">env.allowRemoteModels</span> = false
+<span class="accent">connect-src</span> = self
+<span class="accent">host_permissions</span> = none</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="policy-strip container" id="privacy">
+          <div class="section-head reveal">
+            <h2>The Chrome Web Store version is disclosed as local-first.</h2>
+            <p>The privacy policy is short because the product boundary is short: text is processed locally, settings are stored locally or in Chrome sync storage, and no analytics or tracking are used.</p>
+            <p><a class="chip-link" href="/privacy.html">Open the full policy</a></p>
+          </div>
+          <table class="spec-sheet reveal">
+            <tbody>
+              <tr>
+                <th scope="row">User text</th>
+                <td>Processed locally in the browser extension. Not collected by SafeSend.</td>
+              </tr>
+              <tr>
+                <th scope="row">Clipboard</th>
+                <td>Used only when the user chooses to copy redacted text. Clipboard contents are not read.</td>
+              </tr>
+              <tr>
+                <th scope="row">Storage</th>
+                <td>Used for SafeSend preferences such as selected categories and replacement style.</td>
+              </tr>
+              <tr>
+                <th scope="row">Third parties</th>
+                <td>No sale, transfer, analytics, advertising, or remote code in the extension package.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+
+      <footer class="foot-stmt container">
+        <p class="foot-stmt__line">Redact the text before the text leaves your browser.</p>
+        <div class="foot-stmt__meta">
+          <span>SafeSend. Local-first browser redaction.</span>
+          <span class="foot-stmt__links">
+            <a class="footer__link" href="/">Home</a>
+            <a class="footer__link" href="/privacy.html">Privacy</a>
+            <a class="footer__link" href="/support.html">Support</a>
+            <a class="footer__link" href="mailto:Sqalainsheraz786@gmail.com">Contact</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="cmdk" id="cmdk" aria-hidden="true">
+      <div class="cmdk__backdrop" data-close-command></div>
+      <div class="cmdk__panel" role="dialog" aria-modal="true" aria-label="Search SafeSend pages">
+        <div class="cmdk__field">
+          <input id="cmdk-input" type="search" placeholder="Search SafeSend" autocomplete="off">
+          <button class="cmdk__close" type="button" data-close-command>Close</button>
+        </div>
+        <div class="cmdk__results" id="cmdk-results"></div>
+      </div>
+    </div>
+
+    <script>
+      const commands = [
+        { label: "Workflow", url: "/#workflow" },
+        { label: "Local processing", url: "/#local" },
+        { label: "Privacy summary", url: "/#privacy" },
+        { label: "Full privacy policy", url: "/privacy.html" },
+        { label: "Support", url: "/support.html" }
+      ];
+      const dialog = document.querySelector("#cmdk");
+      const input = document.querySelector("#cmdk-input");
+      const results = document.querySelector("#cmdk-results");
+      const openers = document.querySelectorAll("[data-open-command]");
+      const closers = document.querySelectorAll("[data-close-command]");
+      let activeIndex = 0;
+
+      function renderCommands(filter = "") {
+        const query = filter.trim().toLowerCase();
+        const visible = commands.filter((item) => item.label.toLowerCase().includes(query));
+        results.innerHTML = "";
+        visible.forEach((item, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "cmdk__item" + (index === activeIndex ? " is-active" : "");
+          button.textContent = item.label;
+          button.addEventListener("click", () => {
+            window.location.href = item.url;
+          });
+          results.appendChild(button);
+        });
+      }
+
+      function openCommand() {
+        activeIndex = 0;
+        dialog.classList.add("is-open");
+        dialog.setAttribute("aria-hidden", "false");
+        document.body.classList.add("is-locked");
+        renderCommands("");
+        window.setTimeout(() => input.focus(), 0);
+      }
+
+      function closeCommand() {
+        dialog.classList.remove("is-open");
+        dialog.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("is-locked");
+      }
+
+      openers.forEach((button) => button.addEventListener("click", openCommand));
+      closers.forEach((button) => button.addEventListener("click", closeCommand));
+      input.addEventListener("input", () => {
+        activeIndex = 0;
+        renderCommands(input.value);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          openCommand();
+        }
+        if (event.key === "Escape") {
+          closeCommand();
+        }
+        if (!dialog.classList.contains("is-open")) {
+          return;
+        }
+        const items = [...results.querySelectorAll(".cmdk__item")];
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          activeIndex = Math.min(activeIndex + 1, items.length - 1);
+          renderCommands(input.value);
+        }
+        if (event.key === "ArrowUp") {
+          event.preventDefault();
+          activeIndex = Math.max(activeIndex - 1, 0);
+          renderCommands(input.value);
+        }
+        if (event.key === "Enter" && items[activeIndex]) {
+          event.preventDefault();
+          items[activeIndex].click();
+        }
+      });
+
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.16 });
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("is-in"));
+      }
+    </script>
+  </body>
+</html>

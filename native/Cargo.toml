@@ -1,0 +1,15 @@
+[workspace]
+members = ["safesend_core", "safesend_windows"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "CC-BY-4.0"
+version = "0.1.0"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "z"
+panic = "abort"
+strip = true

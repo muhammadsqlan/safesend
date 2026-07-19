@@ -1,0 +1,60 @@
+{
+  "name": "safesend-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first SafeSend desktop privacy guard.",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "assets:extension": "node scripts/create-store-assets.mjs",
+    "build:extension": "node scripts/build-extension.mjs",
+    "package:extension": "npm run build:extension && node scripts/package-extension.mjs",
+    "vendor:extension-model": "node scripts/vendor-rampart-model.mjs",
+    "smoke:electron": "electron . --smoke --heuristics-only",
+    "smoke:paste": "electron . --smoke-paste --heuristics-only",
+    "native:build": "cd native && cargo +stable-x86_64-pc-windows-gnu build --release -p safesend_windows",
+    "native:test": "cd native && cargo +stable-x86_64-pc-windows-gnu test",
+    "native:smoke": "cd native && cargo +stable-x86_64-pc-windows-gnu run -p safesend_windows -- --smoke",
+    "native:smoke:heuristics": "cd native && cargo +stable-x86_64-pc-windows-gnu run -p safesend_windows -- --smoke --heuristics-only",
+    "native:package": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-native.ps1",
+    "assets:windows": "python scripts/create-windows-icon.py",
+    "dist:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1",
+    "pack:win": "electron-builder --win --dir",
+    "dist:win": "npm run dist:windows",
+    "dist:electron:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "@nationaldesignstudio/rampart": "^0.1.2"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "electron": "^42.5.1",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.28.1"
+  },
+  "build": {
+    "appId": "com.rampart.desktop",
+    "productName": "Rampart Desktop",
+    "asar": true,
+    "files": [
+      "electron/**/*",
+      "node_modules/@nationaldesignstudio/rampart/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.utilities"
+    }
+  }
+}
