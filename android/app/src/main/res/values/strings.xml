@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SafeSend</string>
+    <string name="accessibility_service_name">SafeSend one-tap protection</string>
+    <string name="accessibility_service_description">Checks editable text on this device and offers one-tap replacement when personal information is found. Password, one-time-code, and payment fields are ignored.</string>
+    <string name="disclosure_title">Protect before you send.</string>
+    <string name="disclosure_body">SafeSend uses Android’s Accessibility service to read text in the editable field you’re using after you pause typing. It checks that text on this device and shows a Protect button when it finds personal information. Tapping Protect replaces the detected details.</string>
+    <string name="disclosure_exclusions">SafeSend does not read password, passcode, one-time-code, or payment fields. It does not take screenshots, send your text to a server, or store a text history.</string>
+    <string name="disclosure_consent">I understand and want to turn on SafeSend.</string>
+    <string name="open_accessibility_settings">Open Accessibility settings</string>
+    <string name="service_on">Protection is on</string>
+    <string name="service_off">Finish setup</string>
+    <string name="service_on_detail">SafeSend is watching editable fields and stays quiet until it finds personal information.</string>
+    <string name="service_off_detail">Turn on SafeSend in Android’s Accessibility settings to use one-tap protection.</string>
+    <string name="scope_title">Works in</string>
+    <string name="scope_all_apps">All apps</string>
+    <string name="scope_selected_apps">Selected apps</string>
+    <string name="change">Change</string>
+    <string name="mode_title">How it works</string>
+    <string name="mode_value">One tap</string>
+    <string name="mode_detail">When SafeSend finds something, tap the shield to replace it. You can undo for eight seconds.</string>
+    <string name="test_title">Try it here</string>
+    <string name="test_helper">After protection is on, pause after typing. The SafeSend button will appear near the bottom-right of the screen.</string>
+    <string name="test_hint">Email me at maya@example.com</string>
+    <string name="privacy_footer">On-device only · No internet permission · No text history</string>
+    <string name="scope_screen_title">Choose where SafeSend works</string>
+    <string name="scope_screen_detail">All apps is the default. SafeSend still ignores passwords, passcodes, one-time codes, and payment fields.</string>
+    <string name="scope_all_detail">Offer protection in every supported editable field.</string>
+    <string name="scope_selected_detail">Only offer protection in the apps you select below.</string>
+    <string name="select_apps_prompt">Select at least one app.</string>
+    <string name="save_scope">Save</string>
+    <string name="protect_count">Protect · %1$d</string>
+    <string name="protecting">Protecting…</string>
+    <string name="undo">Undo</string>
+    <string name="model_preparing">Preparing on-device protection…</string>
+    <string name="model_unavailable">Protection could not start. Open SafeSend to try again.</string>
+</resources>

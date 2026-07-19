@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SafeSend" parent="@style/BaseTheme.SafeSend">
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

@@ -422,51 +422,68 @@ fn init_onnx_runtime(model_dir: &Path) -> Result<()> {
         return Ok(());
     }
 
-    let dll = discover_onnxruntime_dll(model_dir)?;
-    ort::init_from(&dll)
-        .with_context(|| format!("failed to load ONNX Runtime DLL at {}", dll.display()))?
+    let library = discover_onnxruntime_library(model_dir)?;
+    ort::init_from(&library)
+        .with_context(|| {
+            format!(
+                "failed to load ONNX Runtime library at {}",
+                library.display()
+            )
+        })?
         .commit();
     let _ = ORT_READY.set(());
     Ok(())
 }
 
-fn discover_onnxruntime_dll(model_dir: &Path) -> Result<PathBuf> {
-    if let Some(path) = env::var_os("SAFESEND_ONNXRUNTIME_DLL") {
-        return Ok(PathBuf::from(path));
+fn discover_onnxruntime_library(model_dir: &Path) -> Result<PathBuf> {
+    #[cfg(target_os = "android")]
+    {
+        // The Android AAR packages libonnxruntime.so beside libsafesend_android.so.
+        // Android's class-loader namespace resolves this soname without exposing
+        // the app's versioned install path to Rust.
+        let _ = model_dir;
+        return Ok(PathBuf::from("libonnxruntime.so"));
     }
 
-    let bundled = model_dir.join("onnxruntime.dll");
-    if bundled.exists() {
-        return Ok(bundled);
-    }
+    #[cfg(not(target_os = "android"))]
+    {
+        if let Some(path) = env::var_os("SAFESEND_ONNXRUNTIME_DLL") {
+            return Ok(PathBuf::from(path));
+        }
 
-    if let Ok(exe) = env::current_exe() {
-        for ancestor in exe.ancestors() {
-            let candidate = ancestor
-                .join("models")
-                .join("nationaldesignstudio")
-                .join("rampart")
-                .join("onnxruntime.dll");
-            if candidate.exists() {
-                return Ok(candidate);
+        let bundled = model_dir.join("onnxruntime.dll");
+        if bundled.exists() {
+            return Ok(bundled);
+        }
+
+        if let Ok(exe) = env::current_exe() {
+            for ancestor in exe.ancestors() {
+                let candidate = ancestor
+                    .join("models")
+                    .join("nationaldesignstudio")
+                    .join("rampart")
+                    .join("onnxruntime.dll");
+                if candidate.exists() {
+                    return Ok(candidate);
+                }
             }
         }
-    }
 
-    let dev = PathBuf::from("node_modules")
-        .join("onnxruntime-node")
-        .join("bin")
-        .join("napi-v3")
-        .join("win32")
-        .join("x64")
-        .join("onnxruntime.dll");
-    if dev.exists() {
-        return Ok(dev);
-    }
+        let dev = PathBuf::from("node_modules")
+            .join("onnxruntime-node")
+            .join("bin")
+            .join("napi-v3")
+            .join("win32")
+            .join("x64")
+            .join("onnxruntime.dll");
+        if dev.exists() {
+            return Ok(dev);
+        }
 
-    Err(anyhow!(
+        Err(anyhow!(
         "could not find onnxruntime.dll; set SAFESEND_ONNXRUNTIME_DLL or place it beside the model"
     ))
+    }
 }
 
 fn trace(message: &str) {

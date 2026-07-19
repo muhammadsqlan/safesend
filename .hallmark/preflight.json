@@ -1,17 +1,17 @@
 {
-  "date": "2026-07-01",
-  "framework": "vanilla HTML",
-  "font_stack": "none detected before Hallmark",
-  "palette": "none detected before Hallmark",
-  "motion": "motion-cut before Hallmark",
-  "spacing": "none detected before Hallmark",
+  "date": "2026-07-20",
+  "framework": "native Android XML and Java",
+  "font_stack": "Android system sans for accessibility and startup efficiency",
+  "palette": "SafeSend green with warm neutral surfaces",
+  "motion": "native state changes only",
+  "spacing": "4 dp scale with 48 dp minimum touch targets",
   "preserve": [
-    "existing Electron and Chrome extension tooling"
+    "existing Windows, Electron, Chrome extension, website, and Rust tooling"
   ],
   "introduce": [
-    "Hallmark token system",
-    "Workbench macrostructure",
-    "Cobalt theme",
-    "responsive static website"
+    "native Android design tokens",
+    "Narrative Workflow macrostructure",
+    "SafeSend Green theme",
+    "system-wide one-tap accessibility overlay"
   ]
 }

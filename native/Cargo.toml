@@ -1,5 +1,5 @@
 [workspace]
-members = ["safesend_core", "safesend_windows"]
+members = ["safesend_android", "safesend_core", "safesend_windows"]
 resolver = "2"
 
 [workspace.package]

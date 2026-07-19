@@ -1,0 +1,76 @@
+plugins {
+    id 'com.android.application'
+}
+
+def modelRoot = file('../../models/nationaldesignstudio/rampart')
+def generatedModelAssets = layout.buildDirectory.dir('generated/modelAssets')
+
+tasks.register('syncModelAssets', Sync) {
+    into(generatedModelAssets)
+    from(modelRoot) {
+        include 'LICENSE'
+        include 'rampart-model.json'
+        include 'tokenizer.json'
+        into 'model'
+    }
+    from(new File(modelRoot, 'onnx')) {
+        include 'model_q4.onnx'
+        into 'model/onnx'
+    }
+}
+
+android {
+    namespace 'com.safesend.android'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.safesend.android'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDir(generatedModelAssets)
+        }
+    }
+
+    buildTypes {
+        debug {}
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    androidResources {
+        noCompress += ['onnx']
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+            excludes += ['**/libonnxruntime4j_jni.so']
+        }
+    }
+}
+
+tasks.named('preBuild').configure {
+    dependsOn tasks.named('syncModelAssets')
+}
+
+dependencies {
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.26.0'
+}

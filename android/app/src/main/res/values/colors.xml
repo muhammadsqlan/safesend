@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="safe_background">#F4F3EE</color>
+    <color name="safe_surface">#FAFAF6</color>
+    <color name="safe_surface_pressed">#EEF2EF</color>
+    <color name="safe_ink">#17221F</color>
+    <color name="safe_muted">#52615C</color>
+    <color name="safe_green">#146B55</color>
+    <color name="safe_green_dark">#0E4E3D</color>
+    <color name="safe_green_tint">#DCEDE6</color>
+    <color name="safe_line">#CED7D2</color>
+    <color name="safe_disabled">#88938F</color>
+    <color name="safe_error">#9E3533</color>
+    <color name="safe_white">#FFFDF9</color>
+</resources>

@@ -7,5 +7,14 @@
     "nav": "N13",
     "footer": "Ft5",
     "brief": "SafeSend public website and privacy policy for Chrome Web Store review"
+  },
+  {
+    "date": "2026-07-20",
+    "macrostructure": "Narrative Workflow",
+    "theme": "SafeSend Green",
+    "enrichment": "native shield mark",
+    "nav": "native top bar",
+    "footer": "none",
+    "brief": "SafeSend Android system-wide one-tap accessibility app"
   }
 ]

@@ -41,6 +41,18 @@ npm run dist:windows -- -RequireSigning
 
 The signing script uses SHA-256 Authenticode signatures and RFC 3161 timestamping. A publicly trusted code-signing certificate is required to avoid an unknown-publisher warning.
 
+## Android app
+
+The native Android app uses Java for the interface and Accessibility Service, with the existing Rust Rampart core for local detection and replacement. It works across supported editable fields by default, can be limited to selected apps, and never requests internet access.
+
+Build the universal, release-signed APK:
+
+```powershell
+.\scripts\build-android.ps1 -Release
+```
+
+The APK is written to `release/android/SafeSend-Android-0.1.0.apk`. It supports ARM64, ARMv7, and x86_64 in one file. The first release build creates a dedicated signing key under `%LOCALAPPDATA%\SafeSend\signing`; preserve that directory because every future update must use the same key.
+
 ## Tests
 
 ```powershell
