@@ -18,10 +18,10 @@ winget install MartinStorsjo.LLVM-MinGW.UCRT
 rustup toolchain install stable-x86_64-pc-windows-gnu
 ```
 
-Then build:
+Then build from the repository root:
 
 ```powershell
-cd "C:\Users\Asif Computer\Documents\Rampart\native"
+cd native
 cargo +stable-x86_64-pc-windows-gnu build --release -p safesend_windows
 ```
 
@@ -31,10 +31,9 @@ The executable will be:
 native\target\release\safesend-desktop.exe
 ```
 
-Create the portable Windows ZIP:
+Create the portable Windows ZIP from the repository root:
 
 ```powershell
-cd "C:\Users\Asif Computer\Documents\Rampart"
 npm run native:package
 ```
 
